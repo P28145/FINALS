@@ -1,0 +1,50 @@
+start: IF 0 GOTO mark_first_zero
+IF 1 GOTO mark_first_one
+IF _ GOTO empty_input
+
+mark_first_zero: WRITE A
+GOTO scan_end
+mark_first_one: WRITE B
+scan_end: RIGHT
+scan: IF 0 GOTO move_right
+IF 1 GOTO move_right
+IF _ GOTO at_end
+move_right: RIGHT
+GOTO scan
+
+at_end: LEFT
+last_bit: IF 0 GOTO move_to_previous
+IF 1 GOTO move_to_previous
+IF A GOTO single_bit
+IF B GOTO single_bit
+move_to_previous: LEFT
+
+process: IF 0 GOTO copy_zero
+IF 1 GOTO copy_one
+IF A GOTO first_zero
+IF B GOTO first_one
+
+copy_zero: RIGHT
+WRITE 0
+LEFT
+LEFT
+GOTO process
+copy_one: RIGHT
+WRITE 1
+LEFT
+LEFT
+GOTO process
+
+first_zero: RIGHT
+WRITE 0
+LEFT
+WRITE 0
+HALT
+first_one: RIGHT
+WRITE 1
+LEFT
+WRITE 0
+HALT
+single_bit: WRITE 0
+HALT
+empty_input: HALT

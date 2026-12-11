@@ -1,0 +1,172 @@
+start: IF 0 GOTO mark_first_zero
+IF 1 GOTO mark_first_one
+IF _ GOTO empty_input
+
+mark_first_zero: WRITE C
+GOTO scan_to_end
+mark_first_one: WRITE D
+scan_to_end: RIGHT
+scan_input: IF 0 GOTO scan_step
+IF 1 GOTO scan_step
+IF C GOTO scan_step
+IF D GOTO scan_step
+IF _ GOTO begin_copy
+scan_step: RIGHT
+GOTO scan_input
+
+begin_copy: LEFT
+copy_back: IF 0 GOTO copy_zero
+IF 1 GOTO copy_one
+IF C GOTO copy_first_zero
+IF D GOTO copy_first_one
+
+copy_zero: WRITE _
+RIGHT
+RIGHT
+RIGHT
+WRITE 0
+LEFT
+LEFT
+LEFT
+LEFT
+GOTO copy_back
+copy_one: WRITE _
+RIGHT
+RIGHT
+RIGHT
+WRITE 1
+LEFT
+LEFT
+LEFT
+LEFT
+GOTO copy_back
+
+copy_first_zero: WRITE S
+RIGHT
+RIGHT
+RIGHT
+WRITE 0
+LEFT
+WRITE P
+RIGHT
+GOTO scan_shifted_end
+copy_first_one: WRITE S
+RIGHT
+RIGHT
+RIGHT
+WRITE 1
+LEFT
+WRITE P
+RIGHT
+
+scan_shifted_end: IF 0 GOTO scan_shifted_step
+IF 1 GOTO scan_shifted_step
+IF _ GOTO begin_multiply
+scan_shifted_step: RIGHT
+GOTO scan_shifted_end
+
+begin_multiply: LEFT
+GOTO carry_zero
+
+carry_zero: IF 0 GOTO c0_zero
+IF 1 GOTO c0_one
+IF P GOTO finish_carry_zero
+c0_zero: WRITE 0
+LEFT
+GOTO carry_zero
+c0_one: WRITE 1
+LEFT
+GOTO carry_one
+
+carry_one: IF 0 GOTO c1_zero
+IF 1 GOTO c1_one
+IF P GOTO finish_carry_one
+c1_zero: WRITE 1
+LEFT
+GOTO carry_zero
+c1_one: WRITE 0
+LEFT
+GOTO carry_two
+
+carry_two: IF 0 GOTO c2_zero
+IF 1 GOTO c2_one
+IF P GOTO finish_carry_two
+c2_zero: WRITE 0
+LEFT
+GOTO carry_one
+c2_one: WRITE 1
+LEFT
+GOTO carry_two
+
+finish_carry_zero: WRITE _
+RIGHT
+GOTO shift_three
+finish_carry_one: WRITE 1
+GOTO shift_two
+finish_carry_two: WRITE 0
+LEFT
+WRITE 1
+GOTO shift_one
+
+shift_one: IF 0 GOTO shift_one_zero
+IF 1 GOTO shift_one_one
+IF _ GOTO halt
+shift_one_zero: WRITE _
+LEFT
+WRITE 0
+RIGHT
+RIGHT
+GOTO shift_one
+shift_one_one: WRITE _
+LEFT
+WRITE 1
+RIGHT
+RIGHT
+GOTO shift_one
+
+shift_two: IF 0 GOTO shift_two_zero
+IF 1 GOTO shift_two_one
+IF _ GOTO halt
+shift_two_zero: WRITE _
+LEFT
+LEFT
+WRITE 0
+RIGHT
+RIGHT
+RIGHT
+GOTO shift_two
+shift_two_one: WRITE _
+LEFT
+LEFT
+WRITE 1
+RIGHT
+RIGHT
+RIGHT
+GOTO shift_two
+
+shift_three: IF 0 GOTO shift_three_zero
+IF 1 GOTO shift_three_one
+IF _ GOTO halt
+shift_three_zero: WRITE _
+LEFT
+LEFT
+LEFT
+WRITE 0
+RIGHT
+RIGHT
+RIGHT
+RIGHT
+GOTO shift_three
+shift_three_one: WRITE _
+LEFT
+LEFT
+LEFT
+WRITE 1
+RIGHT
+RIGHT
+RIGHT
+RIGHT
+GOTO shift_three
+
+empty_input: WRITE 0
+halt: HALT

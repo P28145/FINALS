@@ -1,0 +1,47 @@
+start: IF 0 GOTO mark_first_zero
+IF 1 GOTO mark_first_one
+IF _ GOTO empty_value
+
+mark_first_zero: WRITE A
+GOTO scan
+mark_first_one: WRITE B
+scan: RIGHT
+scan_end: IF 0 GOTO move_right
+IF 1 GOTO move_right
+IF _ GOTO at_end
+move_right: RIGHT
+GOTO scan_end
+
+at_end: LEFT
+carry: IF 0 GOTO increment_rest
+IF 1 GOTO clear_one
+IF A GOTO increment_first_zero
+IF B GOTO overflow
+
+increment_rest: WRITE 1
+GOTO restore_scan
+increment_first_zero: WRITE 1
+HALT
+clear_one: WRITE 0
+LEFT
+GOTO carry
+
+restore_scan: IF A GOTO restore_zero
+IF B GOTO restore_one
+LEFT
+GOTO restore_scan
+restore_zero: WRITE 0
+HALT
+restore_one: WRITE 1
+HALT
+
+overflow: WRITE 1
+RIGHT
+overflow_scan: IF _ GOTO overflow_write_zero
+RIGHT
+GOTO overflow_scan
+overflow_write_zero: WRITE 0
+HALT
+
+empty_value: WRITE 1
+HALT

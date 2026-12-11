@@ -1,0 +1,27 @@
+scan: IF 0 GOTO check_second
+IF 1 GOTO advance
+IF _ GOTO finish
+
+advance: RIGHT
+GOTO scan
+
+check_second: RIGHT
+IF 0 GOTO check_third
+IF 1 GOTO scan
+IF _ GOTO finish
+
+check_third: RIGHT
+IF 1 GOTO match
+IF 0 GOTO retry
+IF _ GOTO finish
+
+retry: LEFT
+GOTO scan
+
+match: LEFT
+WRITE X
+LEFT
+WRITE X
+GOTO finish
+
+finish: HALT

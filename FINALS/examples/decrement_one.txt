@@ -1,0 +1,40 @@
+start: IF 0 GOTO mark_first_zero
+IF 1 GOTO mark_first_one
+IF _ GOTO empty_input
+
+mark_first_zero: WRITE A
+GOTO scan
+mark_first_one: WRITE B
+scan: RIGHT
+scan_end: IF 0 GOTO move_right
+IF 1 GOTO move_right
+IF _ GOTO at_end
+move_right: RIGHT
+GOTO scan_end
+
+at_end: LEFT
+borrow: IF 0 GOTO borrow_zero
+IF 1 GOTO decrement_one
+IF A GOTO wrap_zero
+IF B GOTO decrement_first_one
+
+borrow_zero: WRITE 1
+LEFT
+GOTO borrow
+decrement_one: WRITE 0
+GOTO restore_scan
+decrement_first_one: WRITE 0
+HALT
+wrap_zero: WRITE 1
+HALT
+
+restore_scan: IF A GOTO restore_zero
+IF B GOTO restore_one
+LEFT
+GOTO restore_scan
+restore_zero: WRITE 0
+HALT
+restore_one: WRITE 1
+HALT
+
+empty_input: HALT

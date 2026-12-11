@@ -1,0 +1,17 @@
+scan: IF 0 GOTO move_right
+IF 1 GOTO move_right
+IF _ GOTO trim_left
+
+move_right: RIGHT
+GOTO scan
+
+trim_left: LEFT
+trim: IF 0 GOTO erase_zero
+IF 1 GOTO halt
+IF _ GOTO halt
+
+erase_zero: WRITE _
+LEFT
+GOTO trim
+
+halt: HALT

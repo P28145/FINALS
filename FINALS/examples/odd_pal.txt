@@ -1,0 +1,72 @@
+start: IF 0 GOTO first_zero
+IF 1 GOTO first_one
+IF _ GOTO reject_scan
+
+first_zero: WRITE A
+GOTO right_for_zero
+first_one: WRITE B
+GOTO right_for_one
+right_for_zero: RIGHT
+scan_for_zero: IF _ GOTO find_last_zero
+RIGHT
+GOTO scan_for_zero
+
+find_last_zero: LEFT
+check_last_zero: IF 0 GOTO match_zero
+IF 1 GOTO reject_scan
+IF X GOTO left_for_zero
+IF Y GOTO left_for_zero
+IF A GOTO accept_scan
+IF B GOTO accept_scan
+left_for_zero: LEFT
+GOTO check_last_zero
+match_zero: WRITE X
+GOTO return_to_start
+
+right_for_one: RIGHT
+scan_for_one: IF _ GOTO find_last_one
+RIGHT
+GOTO scan_for_one
+find_last_one: LEFT
+check_last_one: IF 1 GOTO match_one
+IF 0 GOTO reject_scan
+IF X GOTO left_for_one
+IF Y GOTO left_for_one
+IF A GOTO accept_scan
+IF B GOTO accept_scan
+left_for_one: LEFT
+GOTO check_last_one
+match_one: WRITE Y
+
+return_to_start: LEFT
+find_start_marker: IF A GOTO next_symbol
+IF B GOTO next_symbol
+LEFT
+GOTO find_start_marker
+next_symbol: RIGHT
+scan_next: IF X GOTO skip_marked
+IF Y GOTO skip_marked
+IF 0 GOTO mark_zero
+IF 1 GOTO mark_one
+IF _ GOTO reject_scan
+skip_marked: RIGHT
+GOTO scan_next
+
+mark_zero: WRITE X
+GOTO right_for_zero
+mark_one: WRITE Y
+GOTO right_for_one
+
+reject_scan: RIGHT
+find_reject_output: IF _ GOTO write_zero
+RIGHT
+GOTO find_reject_output
+write_zero: WRITE 0
+HALT
+
+accept_scan: RIGHT
+find_accept_output: IF _ GOTO write_one
+RIGHT
+GOTO find_accept_output
+write_one: WRITE 1
+HALT
